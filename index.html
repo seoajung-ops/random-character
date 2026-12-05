@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 .hand{font-family:Gaegu,"Gowun Dodum",cursive}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -83,6 +83,7 @@ label.chk input{width:20px;height:20px;accent-color:var(--hot)}
         <button class="btn" id="rand">전부 랜덤</button>
         <button class="btn" id="reset">다시 고르기</button>
         <label class="chk"><input type="checkbox" id="shuf">번호 섞기 (그린 사람도 모르게)</label>
+        <label class="chk"><input type="checkbox" id="nomo">모션 끄기</label>
       </div>
       <div class="opts">
         <input class="name" id="nm" placeholder="캐릭터 이름" maxlength="12" aria-label="캐릭터 이름">
@@ -248,7 +249,7 @@ async function compose(choice,progress){
 function clearStage(){$('cv').hidden=true;$('empty').hidden=false;$('who').textContent='';$('picks').innerHTML='';$('after').hidden=true;$('msg').textContent=''}
 let last=null;
 let busy=false;
-const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=()=>$('nomo').checked;
 function lock(v){busy=v;for(const id of['go','rand','reset','start','again'])$(id).disabled=v||(id==='go'&&CATS.some(([k])=>!pick[k]))}
 async function showStage(choice){const L=await compose(choice);const st=makeStage(L.W,L.H);$('empty').hidden=true;$('cv').hidden=false;$('who').textContent='';$('picks').innerHTML='';$('after').hidden=true;$('msg').textContent='';if(innerWidth<760)$('note').scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});return{L,st}}
 function finish(L,choice){const name=$('nm').value.trim();$('who').textContent=name;
